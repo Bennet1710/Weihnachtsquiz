@@ -1,0 +1,375 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --green: #071d17;
+    --green-light: #123d2e;
+    --gold: #e8c879;
+    --gold-light: #fff0bd;
+    --red: #a51f2b;
+    --cream: #fff8e9;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--cream);
+    background:
+        radial-gradient(ellipse at 50% 0%, #245a3e 0%, transparent 50%),
+        radial-gradient(ellipse at 10% 90%, #4b111b 0%, transparent 35%),
+        radial-gradient(ellipse at 90% 80%, #183e2d 0%, transparent 40%),
+        linear-gradient(145deg, #04120f, #102d21 55%, #071510);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 35px 18px;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Dezente Schneeflocken im Hintergrund */
+body::before {
+    content: "❄       ✦          ❄        ✧       ❄";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    color: rgba(255, 255, 255, 0.22);
+    font-size: 30px;
+    letter-spacing: 35px;
+    line-height: 130px;
+    pointer-events: none;
+    z-index: 0;
+    text-align: center;
+    overflow: hidden;
+    text-shadow: 0 0 15px white;
+}
+
+/* Weihnachtslichter am oberen Bildschirmrand */
+body::after {
+    content: "🔴  🟡  🟢  🔴  🟡  🟢  🔴  🟡  🟢  🔴";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 35px;
+    text-align: center;
+    font-size: 17px;
+    letter-spacing: 12px;
+    white-space: nowrap;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 5;
+    filter: drop-shadow(0 0 7px rgba(255, 220, 130, .8));
+    animation: lights 2s infinite alternate;
+}
+
+.container {
+    width: 100%;
+    max-width: 850px;
+    position: relative;
+    z-index: 1;
+    padding: 45px;
+    border: 2px solid rgba(232, 200, 121, 0.65);
+    border-radius: 28px;
+    background:
+        linear-gradient(145deg, rgba(20, 58, 42, 0.96), rgba(5, 25, 19, 0.97));
+    box-shadow:
+        0 0 25px rgba(232, 200, 121, 0.15),
+        0 0 80px rgba(0, 0, 0, 0.65),
+        inset 0 0 35px rgba(232, 200, 121, 0.06);
+    text-align: center;
+    overflow: hidden;
+}
+
+/* Festliche Dekoration über der Überschrift */
+.container::before {
+    content: "🎄  ✨  🔔  🎁  ✨  🔔  🎄";
+    display: block;
+    color: var(--gold);
+    font-size: 22px;
+    letter-spacing: 8px;
+    margin-bottom: 30px;
+    text-shadow: 0 0 12px rgba(232, 200, 121, 0.8);
+    animation: softGlow 3s ease-in-out infinite alternate;
+}
+
+/* Kleine goldene Schleife */
+.container::after {
+    content: "🎀";
+    position: absolute;
+    top: 15px;
+    right: 18px;
+    font-size: 25px;
+    filter: drop-shadow(0 0 7px #e8c879);
+}
+
+h1 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(2.2rem, 6vw, 3.8rem);
+    font-weight: 800;
+    line-height: 1.2;
+    color: var(--gold-light);
+    text-shadow:
+        0 0 10px rgba(232, 200, 121, 0.7),
+        0 0 30px rgba(232, 200, 121, 0.3);
+    margin-bottom: 25px;
+}
+
+h2 {
+    font-family: 'Cinzel', serif;
+    color: var(--gold-light);
+    font-size: clamp(1.35rem, 4vw, 2rem);
+    line-height: 1.5;
+    margin: 25px 0;
+}
+
+p {
+    color: #e9e4d7;
+    font-size: 1.05rem;
+    line-height: 1.8;
+    margin-bottom: 12px;
+}
+
+.screen {
+    display: none;
+    animation: appear 0.55s ease;
+}
+
+.screen.active {
+    display: block;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Festliche Buttons */
+button {
+    border: 2px solid var(--gold);
+    border-radius: 50px;
+    padding: 16px 38px;
+    margin-top: 25px;
+    background: linear-gradient(135deg, #c52b36, #7d111e);
+    color: white;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    box-shadow:
+        0 5px 0 #4d0b13,
+        0 0 20px rgba(197, 43, 54, 0.35);
+    transition: all 0.2s ease;
+}
+
+button:hover {
+    transform: translateY(-4px) scale(1.04);
+    background: linear-gradient(135deg, #e13a46, #a51f2b);
+    box-shadow:
+        0 8px 0 #4d0b13,
+        0 0 30px rgba(232, 200, 121, 0.45);
+}
+
+button:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 #4d0b13;
+}
+
+/* Quiz-Kopfbereich */
+.quiz-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+    padding: 15px 20px;
+    border: 1px solid rgba(232, 200, 121, 0.35);
+    border-radius: 15px;
+    background: rgba(0, 0, 0, 0.2);
+}
+
+.quiz-header p {
+    margin: 0;
+    color: var(--gold-light);
+    font-weight: 700;
+}
+
+/* Fortschrittsbalken */
+.progress-container {
+    width: 100%;
+    height: 12px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(232, 200, 121, 0.35);
+    overflow: hidden;
+    margin: 15px 0 25px;
+}
+
+#progress-bar {
+    width: 0%;
+    height: 100%;
+    border-radius: 20px;
+    background: linear-gradient(90deg, #a51f2b, #e8c879, #fff0bd);
+    box-shadow: 0 0 15px rgba(232, 200, 121, 0.7);
+    transition: width 0.4s ease;
+}
+
+/* Antwortmöglichkeiten */
+.answers {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.answers button {
+    margin: 0;
+    min-height: 75px;
+    padding: 17px;
+    border-radius: 15px;
+    background: linear-gradient(145deg, #174b35, #0d3024);
+    border: 1px solid rgba(232, 200, 121, 0.55);
+    color: var(--cream);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.answers button:nth-child(even) {
+    background: linear-gradient(145deg, #71303a, #421720);
+}
+
+.answers button:hover {
+    background: linear-gradient(145deg, #276b48, #174b35);
+    border-color: var(--gold-light);
+    box-shadow: 0 0 18px rgba(232, 200, 121, 0.25);
+    transform: translateY(-3px);
+}
+
+.answers button:disabled {
+    cursor: default;
+    opacity: 1;
+}
+
+#feedback {
+    min-height: 35px;
+    margin-top: 22px;
+    font-weight: 700;
+    color: var(--gold-light);
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Schwierigkeitsanzeige */
+.difficulty-badge {
+    display: inline-block;
+    padding: 8px 18px;
+    margin-top: 25px;
+    border-radius: 30px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    border: 1px solid #d6ad55;
+    background: rgba(214, 173, 85, 0.12);
+    color: #f0d18a;
+}
+
+.difficulty-badge.leicht {
+    color: #a9e6b9;
+    border-color: #65b77c;
+    background: rgba(55, 140, 80, 0.15);
+}
+
+.difficulty-badge.mittel {
+    color: #f5d58b;
+    border-color: #d6ad55;
+    background: rgba(214, 173, 85, 0.15);
+}
+
+.difficulty-badge.schwer {
+    color: #ffaaaa;
+    border-color: #d65b5b;
+    background: rgba(180, 45, 45, 0.15);
+}
+
+/* Ergebnisbildschirm */
+#result-screen h1 {
+    color: var(--gold-light);
+}
+
+#final-score {
+    display: inline-block;
+    margin: 25px 0;
+    padding: 20px 35px;
+    border: 2px solid var(--gold);
+    border-radius: 20px;
+    background: rgba(232, 200, 121, 0.1);
+    color: var(--gold-light);
+    font-size: 2rem;
+    box-shadow: 0 0 25px rgba(232, 200, 121, 0.15);
+}
+
+/* Animationen */
+@keyframes lights {
+    from {
+        filter: brightness(.8) drop-shadow(0 0 5px #ffd36b);
+    }
+    to {
+        filter: brightness(1.4) drop-shadow(0 0 13px #fff0bd);
+    }
+}
+
+@keyframes softGlow {
+    from {
+        filter: brightness(.9);
+    }
+    to {
+        filter: brightness(1.25);
+    }
+}
+
+/* Handy-Ansicht */
+@media (max-width: 600px) {
+    body {
+        padding: 15px 10px;
+    }
+
+    .container {
+        padding: 25px 18px;
+        border-radius: 20px;
+    }
+
+    .answers {
+        grid-template-columns: 1fr;
+    }
+
+    .quiz-header {
+        justify-content: center;
+    }
+
+    button {
+        width: 100%;
+    }
+
+    .container::before {
+        letter-spacing: 5px;
+    }
+}
